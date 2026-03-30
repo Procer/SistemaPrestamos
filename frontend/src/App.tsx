@@ -14,6 +14,7 @@ import Recovery from './pages/Recovery'
 import Settlements from './pages/Settlements'
 import Reports from './pages/Reports'
 import Usuarios from './pages/Users'
+import LandingPage from './homepage/LandingPage'
 
 const ProtectedLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated } = useAuth()
@@ -27,9 +28,10 @@ const ProtectedLayout: React.FC<{ children: React.ReactNode }> = ({ children }) 
       
       <div className="flex-1 flex flex-col min-w-0">
         <header className="lg:hidden h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-30">
-          <div className="flex items-center gap-2 text-blue-600">
-            <Landmark size={24} />
-            <span className="font-bold text-slate-900">PrestamosZSG</span>
+          <div className="flex items-center gap-2">
+            <h1 className="font-bold text-slate-900">
+              ZERO<span className="text-blue-600">PRÉSTAMOS</span>
+            </h1>
           </div>
           <button 
             onClick={() => setIsSidebarOpen(true)}
@@ -54,8 +56,9 @@ function App() {
     <AuthProvider>
       <Router>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/" element={<ProtectedLayout><Home /></ProtectedLayout>} />
+          <Route path="/dashboard" element={<ProtectedLayout><Home /></ProtectedLayout>} />
           <Route path="/clientes" element={<ProtectedLayout><Clients /></ProtectedLayout>} />
           <Route path="/vehiculos" element={<ProtectedLayout><Vehicles /></ProtectedLayout>} />
           <Route path="/prestamos" element={<ProtectedLayout><Loans /></ProtectedLayout>} />

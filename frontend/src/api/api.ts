@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'https://zeroprestamos.com.ar/sistema/backend',
 });
 
 api.interceptors.request.use((config) => {

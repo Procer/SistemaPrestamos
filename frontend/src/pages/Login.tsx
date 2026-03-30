@@ -34,27 +34,27 @@ const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 animate-in fade-in duration-1000">
-      <div className="w-full max-w-[400px] space-y-8">
-        {/* Logo & Header */}
-        <div className="flex flex-col items-center text-center space-y-4">
-          <div className="bg-blue-600 w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-blue-600/20">
-            <Landmark size={24} />
-          </div>
-          <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">PrestamosZSG</h1>
-            <p className="text-slate-500 text-sm mt-1">Ingresa para gestionar la cartera y activos.</p>
-          </div>
+      <div className="w-full max-w-[420px]">
+        {/* Nombre de la empresa superior */}
+        <div className="flex justify-center mb-10">
+          <h1 className="text-4xl font-black text-slate-900 tracking-tighter">
+            ZERO<span className="text-blue-600">PRÉSTAMOS</span>
+          </h1>
         </div>
 
-        {/* Login Form */}
-        <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+        <div className="bg-white p-10 rounded-[2.5rem] border border-slate-200 shadow-2xl shadow-slate-200/60 space-y-8 relative overflow-hidden">
+          <div className="text-center space-y-1">
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Iniciar Sesión</h2>
+            <p className="text-blue-600 text-xs font-bold uppercase tracking-[0.2em]">ZERO PRÉSTAMOS</p>
+          </div>
+
           {error && (
-            <div className="bg-rose-50 border border-rose-100 text-rose-600 p-4 rounded-xl text-xs font-bold animate-in slide-in-from-top-2">
+            <div className="bg-rose-50 border border-rose-100 text-rose-600 p-4 rounded-2xl text-[11px] font-bold animate-in slide-in-from-top-2 text-center">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1">Usuario</label>
               <div className="relative group">
@@ -98,7 +98,7 @@ const Login: React.FC = () => {
 
         {/* Footer info */}
         <p className="text-center text-slate-400 text-[10px] font-medium uppercase tracking-tighter">
-          &copy; 2024 PrestamosZSG &bull; Gestión de Microcréditos y Activos
+          &copy; 2024 Zero Préstamos &bull; Gestión de Microcréditos y Activos
         </p>
       </div>
     </div>

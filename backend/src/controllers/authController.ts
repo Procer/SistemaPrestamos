@@ -22,8 +22,9 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       token,
       user: { id: user.id_usuario, nombre: user.nombre_completo, username: user.username, rol: user.rol }
     });
-  } catch (error) {
-    res.status(500).json({ message: 'Error en el servidor' });
+  } catch (error: any) {
+    console.error('Login error:', error);
+    res.status(500).json({ message: 'Error en el servidor', error: error.message });
   }
 };
 

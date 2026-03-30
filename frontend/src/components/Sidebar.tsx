@@ -38,9 +38,12 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         flex flex-col
       `}>
         <div className="h-20 flex items-center justify-between px-6 border-b border-slate-100">
-          <div className="flex items-center gap-3 text-blue-600">
-            <Landmark size={20} />
-            <span className="font-bold text-slate-900 tracking-tight text-lg">PrestamosZSG</span>
+          <div className="flex items-center gap-3">
+            <img 
+              src="/LogoFondoTransparente.jpg" 
+              alt="Zero Préstamos Logo" 
+              className="h-14 w-auto object-contain"
+            />
           </div>
           <button onClick={onClose} className="lg:hidden text-slate-400">
             <X size={24} />

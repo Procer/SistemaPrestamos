@@ -7,9 +7,12 @@ const Navbar: React.FC = () => {
 
   return (
     <nav className="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
-      <div className="flex items-center gap-2 text-blue-600">
-        <Landmark size={28} />
-        <span className="text-xl font-bold text-gray-900 tracking-tight">PrestamosZSG</span>
+      <div className="flex items-center gap-2">
+        <img 
+          src="/LogoFondoTransparente.jpg" 
+          alt="Zero Préstamos Logo" 
+          className="h-12 w-auto object-contain"
+        />
       </div>
 
       <div className="flex items-center gap-6">
