@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Search, Landmark, ChevronRight } from 'lucide-react';
-import axios from 'axios';
+import { Plus, Search, ChevronRight } from 'lucide-react';
+import api from '../api/api';
 import { formatCurrency } from '../utils/formatters';
 
 interface Prestamo {
@@ -22,10 +22,7 @@ const Loans: React.FC = () => {
   useEffect(() => {
     const fetchPrestamos = async () => {
       try {
-        const token = localStorage.getItem('token');
-        const response = await axios.get('http://localhost:3000/api/prestamos', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const response = await api.get('/prestamos');
         setPrestamos(response.data);
       } catch (err) {
         console.error('Error al cargar préstamos');

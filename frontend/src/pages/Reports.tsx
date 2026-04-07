@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TrendingUp, DollarSign, PieChart, Download } from 'lucide-react';
-import axios from 'axios';
+import api from '../api/api';
 import { formatCurrency } from '../utils/formatters';
 
 const Reports: React.FC = () => {
@@ -10,10 +10,7 @@ const Reports: React.FC = () => {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        const token = localStorage.getItem('token');
-        const response = await axios.get('http://localhost:3000/api/reportes/dashboard', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const response = await api.get('/reportes/dashboard');
         setData(response.data);
       } catch (err) {
         console.error('Error al cargar reportes');

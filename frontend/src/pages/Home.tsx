@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Landmark, Users, Car, AlertTriangle, Plus, ArrowRight } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../api/api';
 import { formatCurrency, formatNumber } from '../utils/formatters';
 
 interface Stats {
@@ -19,10 +19,7 @@ const Home: React.FC = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const token = localStorage.getItem('token');
-        const response = await axios.get('http://localhost:3000/api/reportes/dashboard', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const response = await api.get('/reportes/dashboard');
         setStats(response.data);
       } catch (err) {
         console.error('Error al cargar estadísticas');

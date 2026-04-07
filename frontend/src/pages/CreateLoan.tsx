@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import api from '../api/api';
-import { Save, ArrowLeft, DollarSign, Calendar, Info } from 'lucide-react';
+import { ArrowLeft, DollarSign, Calendar, Info } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
 
 const CreateLoan: React.FC = () => {

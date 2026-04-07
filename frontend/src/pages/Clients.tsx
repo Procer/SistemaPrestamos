@@ -102,14 +102,14 @@ const Clients: React.FC = () => {
     setSubmitting(true);
     setError('');
     try {
-      const dataToSend = { ...formData };
-      if (!editingClient) { // If creating a new client, exclude financial fields
-        delete dataToSend.total_capital_lent;
-        delete dataToSend.total_interest_expected;
-        delete dataToSend.realized_profit;
-        delete dataToSend.current_balance;
-        delete dataToSend.total_paid_quotas;
-        delete dataToSend.total_quotas;
+      let dataToSend: any;
+      
+      if (!editingClient) {
+        // Al crear un nuevo cliente, solo enviamos los datos personales
+        const { nombre, apellido, dni, telefono, email, domicilio } = formData;
+        dataToSend = { nombre, apellido, dni, telefono, email, domicilio };
+      } else {
+        dataToSend = { ...formData };
       }
 
       if (editingClient) {

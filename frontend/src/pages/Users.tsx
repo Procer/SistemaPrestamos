@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { UserPlus, Trash2, Shield, User as UserIcon } from 'lucide-react';
-import axios from 'axios';
+import { UserPlus, Trash2, User as UserIcon } from 'lucide-react';
+import api from '../api/api';
 
 interface Usuario {
   id_usuario: number;
@@ -12,7 +12,6 @@ interface Usuario {
 
 const Usuarios: React.FC = () => {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
-  const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   
   // Form state
@@ -25,15 +24,10 @@ const Usuarios: React.FC = () => {
 
   const fetchUsuarios = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const response = await axios.get('http://localhost:3000/api/auth/users', {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      const response = await api.get('/auth/users');
       setUsuarios(response.data);
     } catch (err) {
       console.error('Error al cargar usuarios');
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -44,10 +38,7 @@ const Usuarios: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const token = localStorage.getItem('token');
-      await axios.post('http://localhost:3000/api/auth/register', formData, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await api.post('/auth/register', formData);
       setShowModal(false);
       setFormData({ nombre_completo: '', username: '', password: '', rol: 'operador' });
       fetchUsuarios();
@@ -58,11 +49,8 @@ const Usuarios: React.FC = () => {
 
   const toggleEstado = async (id: number, estadoActual: number) => {
     try {
-      const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:3000/api/auth/users/${id}/status`, {
+      await api.put(`/auth/users/${id}/status`, {
         estado: estadoActual === 1 ? 0 : 1
-      }, {
-        headers: { Authorization: `Bearer ${token}` }
       });
       fetchUsuarios();
     } catch (err) {

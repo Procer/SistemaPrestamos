@@ -16,10 +16,17 @@ const pool = mysql.createPool({
 pool.getConnection()
   .then(connection => {
     console.log('✅ CONEXIÓN EXITOSA A LA BASE DE DATOS');
+    console.log(`Conectado a: ${process.env.DB_NAME} en ${process.env.DB_HOST}`);
     connection.release();
   })
   .catch(err => {
-    console.error('❌ ERROR DE CONEXIÓN:', err.message);
+    console.error('❌ ERROR DE CONEXIÓN A DB:', {
+      message: err.message,
+      code: err.code,
+      host: process.env.DB_HOST,
+      user: process.env.DB_USER,
+      database: process.env.DB_NAME
+    });
   });
 
 export default pool;

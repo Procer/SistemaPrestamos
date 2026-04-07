@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import api from '../api/api';
-import { ArrowLeft, User, DollarSign, Calendar, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { ArrowLeft, User, CheckCircle2 } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
 
 interface Quote {

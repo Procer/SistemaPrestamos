@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Modal from '../components/Modal';
 import api from '../api/api';
-import { Search, AlertTriangle, Phone, MessageSquare, Save, History } from 'lucide-react';
+import { Search, AlertTriangle, Phone, MessageSquare, Save } from 'lucide-react';
 import { formatCurrency } from '../utils/formatters';
 
 interface RecoveryLoan {

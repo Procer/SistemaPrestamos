@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, User as UserIcon, Landmark } from 'lucide-react';
+import { LogOut, User as UserIcon } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const { user, logout } = useAuth();

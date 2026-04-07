@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
-import { Menu, Landmark } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import Sidebar from './components/Sidebar'
 import Home from './pages/Home'
 import Login from './pages/Login'
@@ -14,7 +14,7 @@ import Recovery from './pages/Recovery'
 import Settlements from './pages/Settlements'
 import Reports from './pages/Reports'
 import Usuarios from './pages/Users'
-import LandingPage from './homepage/LandingPage'
+// import LandingPage from './homepage/LandingPage' // Comentado o eliminado
 
 const ProtectedLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated } = useAuth()
@@ -54,9 +54,9 @@ const ProtectedLayout: React.FC<{ children: React.ReactNode }> = ({ children }) 
 function App() {
   return (
     <AuthProvider>
-      <Router>
+      <Router basename="/sistema">
         <Routes>
-          <Route path="/" element={<LandingPage />} />
+          <Route path="/" element={<Navigate to="/login" />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<ProtectedLayout><Home /></ProtectedLayout>} />
           <Route path="/clientes" element={<ProtectedLayout><Clients /></ProtectedLayout>} />

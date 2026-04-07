@@ -4,27 +4,49 @@ import { comparePassword, generateToken, hashPassword } from '../utils/auth';
 
 export const login = async (req: Request, res: Response): Promise<void> => {
   const { username, password } = req.body;
+  console.log(`Intentando login para usuario: ${username}`);
   try {
     const [rows]: any = await pool.query('SELECT * FROM usuarios WHERE username = ? AND estado = 1', [username]);
+    
     if (rows.length === 0) {
+      console.log(`Usuario no encontrado: ${username}`);
       res.status(401).json({ message: 'Usuario no encontrado o inactivo' });
       return;
     }
+    
     const user = rows[0];
     const isMatch = await comparePassword(password, user.password_hash);
+    
     if (!isMatch) {
+      console.log(`Contraseña incorrecta para usuario: ${username}`);
       res.status(401).json({ message: 'Contraseña incorrecta' });
       return;
     }
+    
     const token = generateToken(user.id_usuario, user.rol);
     await pool.query('UPDATE usuarios SET ultimo_ingreso = NOW() WHERE id_usuario = ?', [user.id_usuario]);
+    
+    console.log(`Login exitoso: ${username}`);
     res.json({
       token,
       user: { id: user.id_usuario, nombre: user.nombre_completo, username: user.username, rol: user.rol }
     });
   } catch (error: any) {
-    console.error('Login error:', error);
-    res.status(500).json({ message: 'Error en el servidor', error: error.message });
+    console.error('Error detallado de login:', error);
+    res.status(500).json({ 
+      message: 'Error en el servidor / Base de Datos', 
+      error: error.message,
+      code: error.code // Para ver si es un error de conexión (ECONNREFUSED, etc)
+    });
+  }
+};
+
+export const testDB = async (req: Request, res: Response) => {
+  try {
+    const [rows]: any = await pool.query('SELECT 1 + 1 AS result');
+    res.json({ message: '✅ Conexión a la base de datos exitosa', result: rows[0].result });
+  } catch (error: any) {
+    res.status(500).json({ message: '❌ Error al conectar a la base de datos', error: error.message });
   }
 };
 
